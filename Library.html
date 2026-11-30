@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Library</title>
+    
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: mistyrose;
+            margin: 0;
+        }
+
+        header {
+            background-color: rosybrown;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: rosybrown;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid rosybrown;
+            border-radius: 5px;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .book {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rosybrown;
+        }
+
+        .book h3 {
+            color: maroon;
+        }
+
+        button {
+            background: palevioletred;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: rosybrown;
+        }
+
+        .book p {
+            color: maroon;
+        }
+        h2 {
+            color: maroon;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Collaborative Book Club</h1>
+    <p>Explore Your Favourite Books</p>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="library.html">Book Library</a>
+    <a href="discussion.html">Discussion</a>
+    <a href="login.html">Logout</a>
+</nav>
+
+<div class="container">
+
+    <h2>Our Book Library</h2>
+
+    <input type="text" id="search"
+    placeholder="Search books..."
+    onkeyup="searchBooks()">
+
+    <select id="category" onchange="searchBooks()">
+        <option value="all">All Categories</option>
+        <option value="fiction">Fiction</option>
+        <option value="science">Science</option>
+        <option value="technology">Technology</option>
+        <option value="self-help">Self Help</option>
+    </select>
+
+    <div class="books" id="bookList">
+
+        <div class="book" data-category="fiction">
+            <h3>Harry Potter</h3>
+            <p>Author: J.K. Rowling</p>
+            <p>Category: Fiction</p>
+            <p>A magical story of friendship and adventure.</p>
+            <button onclick="selectBook('Harry Potter')">
+                Select Book
+            </button>
+        </div>
+
+        <div class="book" data-category="science">
+            <h3>A Brief History of Time</h3>
+            <p>Author: Stephen Hawking</p>
+            <p>Category: Science</p>
+            <p>Explore the mysteries of the universe.</p>
+            <button onclick="selectBook('A Brief History of Time')">
+                Select Book
+            </button>
+        </div>
+
+        <div class="book" data-category="technology">
+            <h3>Clean Code</h3>
+            <p>Author: Robert C. Martin</p>
+            <p>Category: Technology</p>
+            <p>Learn the principles of writing clean code.</p>
+            <button onclick="selectBook('Clean Code')">
+                Select Book
+            </button>
+        </div>
+
+        <div class="book" data-category="self-help">
+            <h3>Atomic Habits</h3>
+            <p>Author: James Clear</p>
+            <p>Category: Self Help</p>
+            <p>Learn how small habits create big changes.</p>
+            <button onclick="selectBook('Atomic Habits')">
+                Select Book
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function searchBooks() {
+
+    let search = document.getElementById("search")
+        .value.toLowerCase();
+
+    let category = document.getElementById("category")
+        .value;
+
+    let books = document.getElementsByClassName("book");
+
+    for (let i = 0; i < books.length; i++) {
+
+        let name = books[i].innerText.toLowerCase();
+        let bookCategory = books[i].dataset.category;
+
+        if (name.includes(search) &&
+            (category === "all" || category === bookCategory)) {
+
+            books[i].style.display = "block";
+
+        } else {
+            books[i].style.display = "none";
+        }
+    }
+}
+
+function selectBook(bookName) {
+    alert("You selected: " + bookName);
+}
+
+</script>
+
+</body>
+</html>
+

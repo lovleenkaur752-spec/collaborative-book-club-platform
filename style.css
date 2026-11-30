@@ -1,0 +1,68 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: mistyrose;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background: white;
+    padding: 35px;
+    width: 320px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rosybrown;
+}
+
+h1 {
+    color: maroon;
+}
+
+h2 {
+    color: maroon;
+}
+
+label {
+    color:maroon;
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+.remember {
+    text-align: left;
+    margin: 15px 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: palevioletred;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rosybrown;
+}
+
+a {
+    color: maroon;
+}
+p {
+    color: maroon;
+    margin-top: 20px;
+}

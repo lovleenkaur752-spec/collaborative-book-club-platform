@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Club Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h1>Book Club</h1>
+    <h2>Welcome Back!</h2>
+    <p>Login to your account</p>
+
+    <form onsubmit="return loginUser()">
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" id="password"
+        placeholder="Enter password" required>
+
+        <div class="remember">
+            <input type="checkbox">
+            Remember Me
+        </div>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Don't have an account?
+        <a href="register.html">Sign Up</a>
+    </p>
+</div>
+
+<script>
+function loginUser() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if (email === "admin@gmail.com" &&
+        password === "12345") {
+
+        alert("Login Successful!");
+        window.location.href = "home.html";
+
+    } else {
+        alert("Invalid Email or Password!");
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>
